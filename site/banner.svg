@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <rect width="640" height="320" rx="24" fill="#103e36"/>
+  <g fill="none" stroke="#71a597" opacity=".38">
+    <circle cx="515" cy="158" r="114"/><circle cx="515" cy="158" r="91"/>
+    <path d="M387 158h258M515 31v254M428 71l174 174m0-174L428 245"/>
+  </g>
+  <g fill="none" stroke="#d0f46f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m445 145 70-35 70 35-70 35Zm27 17v38c23 20 64 20 86 0v-38m27-17v50"/>
+  </g>
+  <text x="44" y="161" fill="#fff" font-family="system-ui,sans-serif" font-weight="700" font-size="62">EduNexus</text>
+  <text x="48" y="205" fill="#d0f46f" font-family="system-ui,sans-serif" font-size="21">Student Management System</text>
+</svg>
