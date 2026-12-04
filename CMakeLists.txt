@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.20)
+project(EduNexus VERSION 1.0.0 LANGUAGES CXX)
+set(CMAKE_CXX_EXTENSIONS OFF)
+add_executable(edunexus src/main.cpp)
+target_compile_features(edunexus PRIVATE cxx_std_17)
+if(MSVC)
+  target_compile_options(edunexus PRIVATE /W4 /WX)
+else()
+  target_compile_options(edunexus PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+install(TARGETS edunexus RUNTIME DESTINATION bin)
+include(CTest)
+if(BUILD_TESTING)
+  add_test(NAME console_crud COMMAND ${CMAKE_COMMAND}
+    -DPROGRAM=$<TARGET_FILE:edunexus>
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/console.cmake)
+endif()
