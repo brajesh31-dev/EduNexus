@@ -1,0 +1,13 @@
+/build/
+/out/
+/node_modules/
+.env
+.env.*
+!.env.example
+*.exe
+*.obj
+*.o
+*.log
+.DS_Store
+/test-results/
+/playwright-report/
