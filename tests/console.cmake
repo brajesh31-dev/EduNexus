@@ -1,0 +1,15 @@
+set(input "${CMAKE_CURRENT_BINARY_DIR}/console-input.txt")
+file(WRITE "${input}" "invalid\n1\n7\nTaylor Example\n19\n1\n7\n3\n7\n4\n7\n8\n\n20\n3\n8\n5\n8\nyes\n2\n6\n")
+execute_process(COMMAND "${PROGRAM}" INPUT_FILE "${input}" OUTPUT_VARIABLE output RESULT_VARIABLE result TIMEOUT 5)
+file(REMOVE "${input}")
+if(NOT result EQUAL 0)
+  message(FATAL_ERROR "Console exited with ${result}")
+endif()
+foreach(expected "Enter a whole number" "Student added." "Roll number already exists."
+                 "7 | Taylor Example | 19" "Student updated." "8 | Taylor Example | 20"
+                 "Student deleted." "No students.")
+  string(FIND "${output}" "${expected}" position)
+  if(position EQUAL -1)
+    message(FATAL_ERROR "Missing console output: ${expected}\n${output}")
+  endif()
+endforeach()
