@@ -1,0 +1,11 @@
+{
+  "name": "edunexus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EduNexus student management system browser verification",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": "github:brajesh31-dev/EduNexus",
+  "scripts": {"test": "playwright test tests/browser.spec.cjs --workers=1"},
+  "devDependencies": {"@playwright/test": "^1.60.0", "@axe-core/playwright": "^4.11.1"}
+}
