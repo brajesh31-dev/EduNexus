@@ -1,0 +1,48 @@
+name: Refresh README
+on:
+  schedule:
+    - cron: '30 3 * * *'
+    - cron: '30 15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  deployments: read
+concurrency:
+  group: refresh-readme
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh repository facts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY" > "$RUNNER_TEMP/repo.json"
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/validate.yml/runs?branch=main&status=completed&per_page=1" > "$RUNNER_TEMP/runs.json"
+          run=$(jq -r '.workflow_runs[0].id // empty' "$RUNNER_TEMP/runs.json")
+          if [ -n "$run" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" > "$RUNNER_TEMP/jobs.json"
+          else
+            echo '{"jobs":[]}' > "$RUNNER_TEMP/jobs.json"
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" > "$RUNNER_TEMP/deployments.json"
+          deployment=$(jq -r '.[0].id // empty' "$RUNNER_TEMP/deployments.json")
+          if [ -n "$deployment" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses?per_page=1" > "$RUNNER_TEMP/status.json"
+          else
+            echo '[]' > "$RUNNER_TEMP/status.json"
+          fi
+          python3 .github/refresh_readme.py "$RUNNER_TEMP"
+      - name: Commit changed README
+        run: |
+          if git diff --quiet -- README.md; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md
+          git commit -m 'docs: refresh repository status'
+          git push origin HEAD:main
