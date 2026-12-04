@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore EduNexus, a student roster demo and portable C++ console project by Brajesh Kumar."
+    />
+    <meta property="og:title" content="EduNexus | Student Management System" />
+    <meta
+      property="og:description"
+      content="Search, manage and explore a synthetic student roster."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      property="og:image"
+      content="https://brajesh31-dev.github.io/EduNexus/social.png"
+    />
+    <link rel="canonical" href="https://brajesh31-dev.github.io/EduNexus/" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+    <title>EduNexus | Student Management System</title>
+  </head>
+  <body>
+    <a class="skip" href="#roster">Skip to roster</a>
+    <header class="top">
+      <div class="shell nav">
+        <a class="brand" href="#"
+          ><img src="mark.svg" alt="" width="36" height="36" /> EduNexus</a
+        >
+        <nav aria-label="Main">
+          <a href="#roster">Roster</a><a href="#project">Project</a>
+        </nav>
+        <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <h1>Student management</h1>
+          <p>
+            Manage a sample roster, find student records and see age statistics
+            update as you work.
+          </p>
+          <a class="primary" href="#roster">Explore the roster</a>
+        </div>
+        <img src="banner.svg" width="640" height="320" alt="" />
+      </section>
+      <noscript><p>Enable JavaScript to use the roster demo.</p></noscript>
+      <section id="roster" aria-labelledby="roster-title">
+        <div class="section-title">
+          <div>
+            <h2 id="roster-title" tabindex="-1">Student roster</h2>
+            <p>Use fictional records. Changes stay in this browser.</p>
+          </div>
+          <button id="add" class="primary" type="button">Add student</button>
+        </div>
+        <dl class="metrics">
+          <div>
+            <dt>Total students</dt>
+            <dd id="count">0</dd>
+          </div>
+          <div>
+            <dt>Average age</dt>
+            <dd id="average">—</dd>
+          </div>
+          <div>
+            <dt>Age range</dt>
+            <dd id="range">—</dd>
+          </div>
+        </dl>
+        <div class="panel">
+          <div class="filters">
+            <label
+              >Search by name or roll number<input
+                type="search"
+                id="search"
+                placeholder="e.g. Taylor or 101" /></label
+            ><label
+              >Age group<select id="filter">
+                <option value="all">All ages</option>
+                <option value="minor">Under 18</option>
+                <option value="adult">18 and over</option>
+              </select></label
+            >
+          </div>
+          <p id="notice" role="status"></p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr">
+                Student records, sorted by roll number
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Roll number</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Age</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p id="summary" role="status"></p>
+        </div>
+      </section>
+      <section id="project" aria-labelledby="project-title">
+        <h2 id="project-title">Run EduNexus locally</h2>
+        <div class="project-grid">
+          <article class="panel">
+            <h3>C++ console app</h3>
+            <p>
+              Build with CMake and a C++17 compiler. Run the binary with
+              <code>--demo</code> to load fictional records.
+            </p>
+            <pre><code>cmake -S . -B build
+cmake --build build --config Release
+ctest --test-dir build -C Release</code></pre>
+          </article>
+          <article class="panel">
+            <h3>Project documentation</h3>
+            <p>
+              The browser demo uses HTML, CSS and JavaScript. The C++ app runs
+              independently in a terminal.
+            </p>
+            <a href="https://github.com/brajesh31-dev/EduNexus/tree/main/docs"
+              >Read the technical guides</a
+            >
+            <p>
+              Maintained by
+              <a href="https://github.com/brajesh31-dev">Brajesh Kumar</a>.
+            </p>
+            <p><a href="roster.png">View the roster screenshot</a></p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="shell">
+      <a href="https://github.com/brajesh31-dev/EduNexus">EduNexus on GitHub</a
+      ><a href="https://github.com/brajesh31-dev/EduNexus/blob/main/PRIVACY.md"
+        >Privacy</a
+      >
+    </footer>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form id="student-form">
+        <h2 id="editor-title">Add student</h2>
+        <label
+          >Roll number<input
+            required
+            autofocus
+            id="roll"
+            type="number"
+            min="1"
+            max="999999999"
+            step="1"
+        /></label>
+        <label
+          >Full name<input
+            required
+            id="name"
+            maxlength="120"
+            autocomplete="off"
+        /></label>
+        <label
+          >Age<input required id="age" type="number" min="1" max="130" step="1"
+        /></label>
+        <p id="form-error" role="alert"></p>
+        <div class="actions">
+          <button id="cancel" type="button">Cancel</button
+          ><button class="primary">Save student</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog
+      id="remove"
+      aria-labelledby="remove-title"
+      aria-describedby="remove-name"
+    >
+      <form method="dialog">
+        <h2 id="remove-title">Delete student?</h2>
+        <p id="remove-name"></p>
+        <div class="actions">
+          <button autofocus value="cancel">Cancel</button
+          ><button class="danger" value="delete">Delete student</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
