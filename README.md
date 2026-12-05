@@ -58,7 +58,11 @@ CTest checks console CRUD and invalid input. Playwright and axe cover browser CR
 See [deployment and release](docs/deployment.md), [technical documentation](docs/README.md) and the [academic presentation](docs/academic.md).
 
 <!-- status:start -->
-- Repository statistics, validation and deployment status populate after the first README refresh.
+- Stars and forks — 0 / 0
+- Latest stable release — [v1.0.0](https://github.com/brajesh31-dev/EduNexus/releases/tag/v1.0.0)
+- Latest completed validation workflow — [success](https://github.com/brajesh31-dev/EduNexus/actions/runs/47391393172)
+- Validation jobs — web (success), console windows-latest (success), codeql / analyze javascript-typescript none (success), console ubuntu-latest (success), codeql / analyze c-cpp manual (success)
+- Latest [Pages deployment](https://github.com/brajesh31-dev/EduNexus/deployments/github-pages) — success
 <!-- status:end -->
 
 ## Support and licensing
