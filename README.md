@@ -53,7 +53,7 @@ docs/         Technical, user and academic guides
 
 ## Testing and deployment
 
-CTest checks console CRUD and invalid input. Playwright and axe cover browser CRUD, persistence, filters, theme, keyboard focus and selected accessibility rules. GitHub Actions validates main, deploys to Pages, and checks the site before an explicitly requested release. CodeQL analyzes C++ and JavaScript, and Dependabot tracks development dependencies.
+CTest checks console CRUD and invalid input. Playwright and axe cover browser CRUD, persistence, cross-tab storage recovery, filters, theme, keyboard focus and selected accessibility rules. GitHub Actions validates main and confirms the deployed Pages revision and served app files. The browser and terminal rosters are independent; use the demo with fictional records only. CodeQL analyzes C++ and JavaScript, and Dependabot tracks development dependencies.
 
 See [deployment and release](docs/deployment.md), [technical documentation](docs/README.md) and the [academic presentation](docs/academic.md).
 
