@@ -37,7 +37,10 @@ function validRecord(record) {
 function readRecords() {
   try {
     const saved = localStorage.getItem(rosterKey);
-    if (saved === null) return demo;
+    if (saved === null) {
+      storageAvailable = true;
+      return demo;
+    }
     const value = JSON.parse(saved);
     if (
       !Array.isArray(value) ||
@@ -52,7 +55,7 @@ function readRecords() {
     storageAvailable = false;
     byId("notice").textContent =
       "Browser storage could not be read. Changes will stay in this tab.";
-    return demo;
+    return null;
   }
 }
 
@@ -208,16 +211,17 @@ theme.addEventListener("click", () => {
 
 window.addEventListener("storage", (event) => {
   if (event.key !== rosterKey && event.key !== null) return;
+  const incoming = readRecords();
+  if (incoming === null) return;
   if (editor.open) editor.close();
   if (remove.open) {
     remove.returnValue = "";
     remove.close();
   }
-  records = readRecords();
+  records = incoming;
   render();
-  if (storageAvailable)
-    byId("notice").textContent = "Roster refreshed from browser storage.";
+  byId("notice").textContent = "Roster refreshed from browser storage.";
 });
 
-records = readRecords();
+records = readRecords() ?? demo;
 render();
