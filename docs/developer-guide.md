@@ -11,7 +11,7 @@
 
 The command interface is edunexus [--demo]. Exit code 0 indicates normal completion. Invalid program arguments exit with code 2. Runtime input is accepted on stdin. The browser test server serves the root document and static assets. No HTTP CRUD endpoint, external database, required environment variable or authentication service exists in this design.
 
-Local storage uses one roster key and one theme key. Startup validates the schema. An unreadable or invalid snapshot leaves storage untouched and enables tab-local edits. A save failure retains the edited roster in memory for the tab. Render names as text nodes.
+Local storage uses one roster key and one theme key. Startup validates the schema. An unreadable or invalid snapshot leaves storage untouched and enables tab-local edits. A save failure retains the edited roster in memory for the tab. Validate an incoming storage change before closing dialogs or replacing the tab state. An invalid event keeps the previous data and disables writes; any newly readable snapshot (including a missing key) re-enables persistence. The browser test covers this with two same-origin tabs using fictional records. Render names as text nodes.
 
 ```mermaid
 flowchart LR
