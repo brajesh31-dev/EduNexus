@@ -15,7 +15,7 @@ EduNexus is a portable C++17 console application and browser demonstration for m
 
 ## Demo and features
 
-[Open the browser demo](https://brajesh31-dev.github.io/EduNexus/) · [View releases](https://github.com/brajesh31-dev/EduNexus/releases)
+[🎓 Open the browser demo](https://brajesh31-dev.github.io/EduNexus/) · [View releases](https://github.com/brajesh31-dev/EduNexus/releases)
 
 ![EduNexus dashboard showing four fictional students and aggregate age statistics](site/roster.png)
 
@@ -37,7 +37,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Run build/edunexus --demo with a single-config generator or build/Release/edunexus.exe --demo with Visual Studio. Choose an action from the menu. The [installation guide](INSTALLATION.md) covers browser and Docker setup. The [user guide](docs/user-guide.md) covers every roster action.
+Run build/edunexus --demo with a single-config generator or build/Release/edunexus.exe --demo with Visual Studio. Choose an action from the menu. The [installation guide](INSTALLATION.md) covers browser and Docker setup. The [user guide](docs/user-guide.md) covers each roster action and includes a [worked console and browser comparison](docs/user-guide.md#practice-the-same-roster-task-in-both-tools).
 
 ## Architecture and interfaces
 
