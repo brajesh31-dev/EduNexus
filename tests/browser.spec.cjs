@@ -48,3 +48,35 @@ test("mobile layout and visible dialogs pass automated accessibility checks", as
   await expect(page.getByRole("dialog").getByLabel("Roll number")).toBeFocused();
   expect((await audit()).violations).toEqual([]);
 });
+
+test("an unreadable cross-tab snapshot preserves the current form and never overwrites stored data", async ({ context, page }) => {
+  await page.goto("/");
+  const other = await context.newPage();
+  await other.goto("/");
+  const rosterKey = "edunexus.roster.v1";
+  await page.getByRole("button", { name: "Add student" }).click();
+  const editor = page.getByRole("dialog", { name: "Add student" });
+  await editor.getByLabel("Roll number").fill("505");
+  await editor.getByLabel("Full name").fill("Synthetic Student");
+  await editor.getByLabel("Age", { exact: true }).fill("22");
+
+  await other.evaluate(({ key }) => localStorage.setItem(key, "invalid fixture"), { key: rosterKey });
+  await expect(page.locator("#notice")).toContainText("could not be read");
+  await expect(editor).toBeVisible();
+  await expect(editor.getByLabel("Full name")).toHaveValue("Synthetic Student");
+  await editor.getByRole("button", { name: "Save student" }).click();
+  await expect(page.getByRole("row").filter({ hasText: "Synthetic Student" })).toBeVisible();
+  await expect(page.locator("#notice")).toContainText("stay in this tab");
+  expect(await other.evaluate(key => localStorage.getItem(key), rosterKey)).toBe("invalid fixture");
+
+  await other.evaluate(key => localStorage.removeItem(key), rosterKey);
+  await expect(page.locator("#notice")).toHaveText("Roster refreshed from browser storage.");
+  await expect(page.locator("#count")).toHaveText("4");
+  await page.getByRole("button", { name: "Add student" }).click();
+  await editor.getByLabel("Roll number").fill("506");
+  await editor.getByLabel("Full name").fill("Recovery Fixture");
+  await editor.getByLabel("Age", { exact: true }).fill("24");
+  await editor.getByRole("button", { name: "Save student" }).click();
+  await expect(other.getByRole("row").filter({ hasText: "Recovery Fixture" })).toBeVisible();
+  await other.close();
+});
