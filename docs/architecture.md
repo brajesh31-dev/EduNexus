@@ -27,7 +27,7 @@ erDiagram
     }
 ```
 
-The console map supports logarithmic key lookup and mutation. The browser scans records for statistics and search, then sorts the matching rows. Browser writes replace one storage value. Same-origin tabs refresh when the value changes. Edits made simultaneously may overwrite one another, so use one editing tab for the demo.
+The console map supports logarithmic key lookup and mutation. The browser scans records for statistics and search, then sorts the matching rows. Browser writes replace one storage value. Same-origin tabs refresh only after validating an incoming snapshot. An unreadable snapshot preserves the current roster and any open form; the affected tab reports the problem and stops writing until a valid storage change arrives. A cleared storage key returns the demo to its fictional starter data. Simultaneous edits can still overwrite one another, so use one editing tab for the demo.
 
 ## Data flow
 
