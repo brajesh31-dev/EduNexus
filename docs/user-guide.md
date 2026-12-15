@@ -50,3 +50,14 @@ flowchart TD
     Valid -->|Yes| Apply
     Apply --> Refresh["Display result and updated roster"]
 ```
+
+## Practice the same roster task in both tools
+
+Use a fictional record such as roll **210**, name **Riley Example**, age **20**. Work in one browser tab, or open a separate console with the demo fixture. Neither tool reads the other's roster.
+
+1. Add the sample record and list or find it. The console searches the exact roll number; in the browser, try a name fragment and then a roll-number substring.
+2. Edit the example age and leave its roll number unchanged. In the console, follow the update prompts and use the documented unchanged-field values. In the browser, check the updated row and the roster-wide statistics separately.
+3. Open the delete confirmation, then cancel. Search again and confirm the record remains. Repeat and confirm deletion only on your fictional record.
+4. Reload the browser tab, or restart the console. The browser can retain edits in the same profile when storage is available. The console starts a fresh in-memory session; using its demo option reloads the fixture, not your last edits.
+
+If saving fails, finish the exercise in the current tab and do not assume that a reload will recover the work. Do not enter real students' details to verify these steps. See [privacy](../PRIVACY.md) for a safe way to reset the demo and [accessibility](../ACCESSIBILITY.md) for keyboard checks.
