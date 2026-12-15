@@ -4,6 +4,10 @@ Open the Pages site or use the [local server](../INSTALLATION.md). The demo star
 
 Choose **Add student** and enter a unique roll number, name and age. Choose **Edit** or **Delete** in a row. Escape cancels the open dialog. Browser settings can clear saved data and restore the demo on reload.
 
+### If the roster cannot be saved
+
+A storage warning means changes apply only in the current tab. If another tab produces unreadable data, the roster and any open form stay as they were. Do not rely on unsaved edits surviving a reload. A valid storage update from another tab replaces the roster, or clearing the site data restores the fictional sample. Use one editing tab to avoid replacing another tab’s changes.
+
 Start the console and choose a numbered action. Searches, updates and deletes identify a student by roll number. During update, use 0 for unchanged roll number or age and a blank name to keep the current name. Confirm deletion by typing yes. The terminal list sorts by roll number.
 
 ```mermaid
