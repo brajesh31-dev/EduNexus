@@ -11,6 +11,12 @@ flowchart LR
     Health --> Release["Release on explicit dispatch"]
 ```
 
-Dispatch **Validate and deploy** from main with **Publish v1.0.0** enabled to publish the validated SHA. Use the release SHA, workflow logs and HTTP responses to verify the outcome. Pages is expected at [EduNexus](https://brajesh31-dev.github.io/EduNexus/). The build workflow does not use deployment secrets. Dependabot tracks Docker, Actions and npm inputs.
+## Confirm what Pages is serving
+
+The deployment artifact contains the original static site and a generated `revision.txt`. The `pages` job compares that marker and the public HTML, CSS, and JavaScript against the exact uploaded bytes. Check the **Verify live site** step if the workflow fails; a reachable but older deployment is not a pass. You can also open [the live revision marker](https://brajesh31-dev.github.io/EduNexus/revision.txt) and compare it to the workflow commit.
+
+## Releases and maintenance
+
+The existing `v1.0.0` tag is published. Leave **Publish v1.0.0** off for routine workflow dispatches. Do not rerun the retired initial-release option or overwrite the tag. Any future release starts with an approved new version and uses the exact validated commit. Pages is at [EduNexus](https://brajesh31-dev.github.io/EduNexus/). The workflow uses GitHub-provided permissions, not deploy secrets. Dependabot tracks Docker, Actions, and npm; verify proposed action revisions across the console, browser, scanning, and deployment jobs before adopting them.
 
 Scheduled README refresh runs at 09:00 and 21:00 IST, subject to GitHub scheduling. It updates actual repository counts, the latest stable release, and GitHub validation and deployment states. The bot commits only changes to the status block.
