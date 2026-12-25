@@ -7,5 +7,5 @@
   "license": "MIT",
   "repository": "github:brajesh31-dev/EduNexus",
   "scripts": {"test": "playwright test tests/browser.spec.cjs --workers=1"},
-  "devDependencies": {"@playwright/test": "^1.60.0", "@axe-core/playwright": "^4.11.1"}
+  "devDependencies": {"@playwright/test": "^1.66.1", "@axe-core/playwright": "^4.11.1"}
 }
